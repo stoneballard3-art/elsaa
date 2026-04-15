@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Elsa 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(135deg,#ffd6e0,#fff1e6);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.hero {
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.photos {
+  display:flex;
+  gap:15px;
+}
+.photos img {
+  width:130px;
+  height:170px;
+  border-radius:20px;
+  object-fit:cover;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.names {
+  font-family:'Great Vibes',cursive;
+  font-size:2rem;
+  color:#ff4d6d;
+  margin-top:10px;
+}
+
+.message {
+  padding:20px;
+  max-width:350px;
+  font-size:14px;
+}
+
+button {
+  margin-top:10px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d6d;
+  color:white;
+}
+
+.panel {
+  position:fixed;
+  bottom:10px;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  padding:10px;
+  border-radius:15px;
+  font-size:12px;
+}
+
+.heart {
+  position:fixed;
+  color:pink;
+  animation:float 5s linear infinite;
+}
+@keyframes float {
+  from {transform:translateY(100vh);}
+  to {transform:translateY(-10vh);}
+}
+
+.gift {
+  position:fixed;
+  top:40%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:50px;
+  cursor:pointer;
+}
+
+.hidden {
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- GIFT -->
+<div id="gift" class="gift">🎁</div>
+
+<!-- MAIN -->
+<div id="main" class="hero hidden">
+
+  <div class="photos">
+    <img id="foto1" src="https://via.placeholder.com/300x400">
+    <img id="foto2" src="https://via.placeholder.com/300x400">
+  </div>
+
+  <div class="names">❤️ Elsa</div>
+
+  <div class="message">
+    Elsa 💖<br><br>
+    Kalau hari ini berat, istirahat ya... tapi jangan nyerah.<br><br>
+    Kamu lebih kuat dari yang kamu kira 🤍<br>
+    Aku selalu di sini buat kamu, nemenin kamu sampai kamu senyum lagi 🌸
+  </div>
+
+  <button onclick="playMedia()">Play Lagu Kita 🎶</button>
+
+</div>
+
+<!-- PANEL -->
+<div class="panel">
+📷 Foto 1 <input type="file" accept="image/*" onchange="loadImg(event,'foto1')"><br>
+📷 Foto 2 <input type="file" accept="image/*" onchange="loadImg(event,'foto2')"><br>
+🎵 Lagu / Video <input type="file" accept="audio/*,video/*" onchange="loadMedia(event)">
+</div>
+
+<audio id="audio"></audio>
+<video id="video" style="display:none" width="0"></video>
+
+<script>
+// OPEN GIFT
+document.getElementById("gift").onclick = () => {
+  document.getElementById("gift").style.display="none";
+  document.getElementById("main").classList.remove("hidden");
+};
+
+// FOTO
+function loadImg(e,id){
+  const r=new FileReader();
+  r.onload=()=>document.getElementById(id).src=r.result;
+  r.readAsDataURL(e.target.files[0]);
+}
+
+// MEDIA
+let mediaType="audio";
+function loadMedia(e){
+  const file=e.target.files[0];
+  const url=URL.createObjectURL(file);
+
+  if(file.type.includes("video")){
+    mediaType="video";
+    document.getElementById("video").src=url;
+  } else {
+    mediaType="audio";
+    document.getElementById("audio").src=url;
+  }
+}
+
+// PLAY
+function playMedia(){
+  if(mediaType==="video"){
+    const v=document.getElementById("video");
+    v.style.display="block";
+    v.play();
+  } else {
+    document.getElementById("audio").play();
+  }
+}
+
+// HEART
+function heart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+setInterval(heart,300);
+</script>
+
+</body>
+</html>
